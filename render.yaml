@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: yoga-studio
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Файлы, загруженные через админку, хранятся в DATA_DIR (backend/data).
+      # На бесплатном плане без диска они сбросятся при перезапуске — данные по умолчанию идут из сидов.

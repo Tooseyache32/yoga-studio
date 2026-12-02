@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — soft yoga</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="nav">
+        <a class="logo" href="index.html">soft yoga.</a>
+        <button class="menu-button" onclick="menuToggle()">☰</button>
+        <nav class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="classes.html">Занятия</a>
+            <a href="schedule.html">Расписание</a>
+            <a href="meditation.html">Медитации</a>
+            <a href="progress.html">Мой прогресс</a>
+            <a href="profile.html">Кабинет</a>
+            <a href="login.html">Войти</a>
+        </nav>
+    </header>
+
+    <section class="form-box">
+        <span class="eyebrow">ТВОЁ НОВОЕ НАЧАЛО</span>
+        <h2>Создать аккаунт</h2>
+        
+        <div class="notice" id="notice"></div>
+        
+        <form onsubmit="registerUser(event)">
+            <label>Имя</label>
+            <input name="name" minlength="2" maxlength="60" required>
+            
+            <label>Электронная почта</label>
+            <input name="email" type="email" required>
+            
+            <label>Пароль (от 8 символов)</label>
+            <input name="password" type="password" minlength="8" required>
+            
+            <button class="btn" type="submit">Зарегистрироваться</button>
+        </form>
+        
+        <p>Уже есть аккаунт? <a href="login.html">Войти</a></p>
+    </section>
+
+    <footer class="footer">
+        <span class="logo">soft yoga.</span>
+        <span>Пространство для заботы о себе ♡</span>
+        <span>© 2026 soft yoga</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

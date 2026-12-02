@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — soft yoga</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="nav">
+        <a class="logo" href="index.html">soft yoga.</a>
+        <button class="menu-button" onclick="menuToggle()">☰</button>
+        <nav class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="classes.html">Занятия</a>
+            <a href="schedule.html">Расписание</a>
+            <a href="meditation.html">Медитации</a>
+            <a href="progress.html">Мой прогресс</a>
+            <a href="profile.html">Кабинет</a>
+            <a href="login.html">Войти</a>
+        </nav>
+    </header>
+
+    <section class="page-top">
+        <span class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</span>
+        <h1>Добро пожаловать, <span id="profile-name">друг</span> ♡</h1>
+        <p>Здесь собраны твои занятия и записи.</p>
+    </section>
+
+    <section class="section">
+        <div class="notice" id="notice"></div>
+        
+        <div class="card">
+            <h2>Мои записи</h2>
+            <div id="my-bookings">Загрузка...</div>
+            <button class="btn btn-outline" onclick="logout()">Выйти из аккаунта</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span class="logo">soft yoga.</span>
+        <span>Пространство для заботы о себе ♡</span>
+        <span>© 2026 soft yoga</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
