@@ -134,6 +134,15 @@ async function run(sql, params = []) {
         return { rows: [] };
     }
 
+    if (q.startsWith("INSERT INTO users (name, email, password_hash, role)")) {
+        insert("users", { name: p[0], email: p[1], password_hash: p[2], role: "admin" });
+        return { rows: [] };
+    }
+    if (q.startsWith("UPDATE users SET role = 'admin' WHERE email")) {
+        all("users", (u) => u.email === p[0]).forEach((u) => { u.role = "admin"; });
+        save();
+        return { rows: [] };
+    }
     if (q.startsWith("INSERT INTO users")) {
         insert("users", { name: p[0], email: p[1], password_hash: p[2], role: "user" });
         return { rows: [] };
