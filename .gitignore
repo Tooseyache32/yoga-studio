@@ -3,6 +3,7 @@ backend/data/
 .testdata/
 images/uploads/*
 !images/uploads/.gitkeep
+!images/uploads/*.jpg
 *.log
 .env
 .env.*
