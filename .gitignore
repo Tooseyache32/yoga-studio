@@ -1,8 +1,1 @@
-node_modules/
-backend/data/
-.testdata/
-images/uploads/*
-!images/uploads/.gitkeep
-*.log
-.env
-.env.*
+
