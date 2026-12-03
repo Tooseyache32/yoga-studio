@@ -409,6 +409,27 @@ app.use((error, req, res, next) => {
     res.status(500).send("<h1>500</h1><p>Что-то пошло не так. Попробуйте позже.</p><a href='/'>На главную</a>");
 });
 
+// Создаёт администратора из ADMIN_EMAIL / ADMIN_PASSWORD (ADMIN_NAME необязательно).
+// Если пользователь с такой почтой уже есть, ему выдаётся роль admin; пароль не меняется.
+async function ensureAdmin() {
+    const email = String(process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+    const password = String(process.env.ADMIN_PASSWORD || "");
+    if (!email || !password) return;
+    if (password.length < 8) {
+        console.warn("ADMIN_PASSWORD короче 8 символов — администратор не создан.");
+        return;
+    }
+    const existing = await db.query("SELECT id, name, email, password_hash, role FROM users WHERE email = $1", [email]);
+    if (existing.rows.length) {
+        if (existing.rows[0].role !== "admin") await db.query("UPDATE users SET role = 'admin' WHERE email = $1", [email]);
+    } else {
+        const hash = await bcrypt.hash(password, 12);
+        await db.query("INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, 'admin')",
+            [process.env.ADMIN_NAME || "Администратор", email, hash]);
+    }
+    console.log("Администратор готов:", email);
+}
+
 async function startServer() {
     try {
         await db.query(`CREATE TABLE IF NOT EXISTS mood_entries (
@@ -419,6 +440,7 @@ async function startServer() {
             mood_date DATE NOT NULL DEFAULT CURRENT_DATE,
             UNIQUE(user_id, mood_date)
         )`);
+        await ensureAdmin();
         app.listen(PORT, () => console.log(`Сайт запущен: http://localhost:${PORT}`));
     } catch (error) {
         console.error("Не удалось подготовить таблицу настроения:", error);
