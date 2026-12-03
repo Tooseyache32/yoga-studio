@@ -15,6 +15,11 @@ app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "..")));
+// Стартовые занятия ссылаются на images/uploads/<имя>, но их фото лежат в images/.
+app.get("/images/uploads/:file", (req, res, next) => {
+    const file = path.join(__dirname, "..", "images", path.basename(req.params.file));
+    fs.access(file, (err) => (err ? next() : res.sendFile(file)));
+});
 
 const uploadDir = path.join(__dirname, "..", "images", "uploads");
 fs.mkdirSync(uploadDir, { recursive: true });
